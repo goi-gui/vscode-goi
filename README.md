@@ -14,7 +14,9 @@ here:
 | Indent after `{` | `language-configuration.json` |
 | Outline (Window › Column › Card › …) | `goipls` document symbols |
 | `.goi` language, `//` and `/* */` comments | `language-configuration.json` |
-| Diagnostics, completion, hover, go-to-definition | `goipls` |
+| Diagnostics, completion, hover, go-to-definition, find references, rename, document highlight | `goipls` |
+| `parent` hover and definition, `nil` and parent-chain highlighting | `goipls` + `syntaxes/goi.tmLanguage.json` |
+| Import links that open the fragment | `goipls` document links |
 | Formatting, also on save | `goipls` |
 | Icon-name completion (Material Symbols) | `goipls` |
 | `app.` / `window.` / `bridge.` / `props.` completion | `goipls` |
@@ -28,8 +30,11 @@ that draws also type-checks. Diagnostics land on the property they blame, even
 when it lives in an imported fragment. Completion knows the element you are
 inside, the values a property accepts, the colour roles and the `id`s the file
 declares; an unknown element offers the sibling fragments as an auto-import.
-Hover explains declarations, window properties and fragments, and `F12` jumps
-to an import or an id. The outline follows the element tree.
+Hover explains declarations, window properties, `parent` steps and fragments;
+`F12` jumps to an import, an id, a setup function, a `parent` element or a
+property that element wrote. Find references, rename and highlight work on an
+id, and an import path is a document link. The outline follows the element
+tree.
 
 See the [Zed extension README](https://github.com/goi-gui/zed-goi#readme) for
 the full description of what `goipls` answers.

@@ -200,3 +200,37 @@ test('setup body reads as Go', () => {
 	assert.ok(scopeOf(3, 'string').includes('support.type.go'));
 	assert.ok(scopeOf(8, 'greet').includes('entity.name.function.goi'));
 });
+
+test('parent chains and nil', () => {
+	const source = [
+		'Icon {',
+		'    width: parent.width / 2',
+		'    marginTop: nil',
+		'    height: parent.parent.height',
+		'}',
+	];
+	let stack = null;
+	const tokenized = source.map((line) => {
+		const result = loaded.tokenizeLine(line, stack);
+		stack = result.ruleStack;
+		return result.tokens;
+	});
+	const scopeOf = (line, column) => {
+		const token = tokenized[line - 1].find((t) => t.startIndex <= column && column < t.endIndex);
+		assert.ok(token, `no token at ${line}:${column}`);
+		return token.scopes;
+	};
+	const widthCol = source[1].indexOf('width');
+	assert.ok(scopeOf(2, widthCol).includes('entity.other.attribute-name.goi'), 'width is not a property name');
+	const parentCol = source[1].indexOf('parent');
+	assert.ok(scopeOf(2, parentCol).includes('support.type.namespace.goi'), 'parent is not a namespace');
+	assert.ok(
+		scopeOf(2, parentCol + 'parent.'.length).includes('variable.other.property.goi'),
+		'width after parent. is not a property',
+	);
+	assert.ok(scopeOf(3, source[2].indexOf('nil')).includes('constant.language.null.goi'), 'nil is not a null literal');
+	assert.ok(
+		scopeOf(4, source[3].indexOf('parent')).includes('support.type.namespace.goi'),
+		'chained parent is not a namespace',
+	);
+});

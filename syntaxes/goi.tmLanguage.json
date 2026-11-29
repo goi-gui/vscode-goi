@@ -42,6 +42,9 @@
       "include": "#booleans"
     },
     {
+      "include": "#nulls"
+    },
+    {
       "include": "#element-names"
     },
     {
@@ -346,7 +349,7 @@
     "namespaces": {
       "patterns": [
         {
-          "match": "\\b(props|bridge|data|app|window)(\\.)([A-Za-z_][A-Za-z0-9_]*)",
+          "match": "\\b(props|bridge|data|app|window|parent)(\\.)([A-Za-z_][A-Za-z0-9_]*)",
           "captures": {
             "1": {
               "name": "support.type.namespace.goi"
@@ -583,6 +586,10 @@
           "name": "entity.name.function.goi"
         }
       }
+    },
+    "nulls": {
+      "match": "\\b(?:nil)\\b",
+      "name": "constant.language.null.goi"
     }
   }
 }
