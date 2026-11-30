@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The README follows the language's string rule: a string property needs
+  quotes, and a bare name reads a setup or loop variable.
+- The README documents `parent.state.*` state reads and the `focusable`
+  common property.
+
 ## 0.2.1
 
 - `parent` reads as a namespace in an expression, and `nil` as a null literal.

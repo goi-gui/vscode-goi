@@ -16,6 +16,8 @@ here:
 | `.goi` language, `//` and `/* */` comments | `language-configuration.json` |
 | Diagnostics, completion, hover, go-to-definition, find references, rename, document highlight | `goipls` |
 | `parent` hover and definition, `nil` and parent-chain highlighting | `goipls` + `syntaxes/goi.tmLanguage.json` |
+| Element state reads (`parent.state.hover`, `id.state.focus`) | `goipls` + `syntaxes/goi.tmLanguage.json` |
+| `focusable` on any element, group focus with `parent.state.focus` | `goipls` |
 | Import links that open the fragment | `goipls` document links |
 | Formatting, also on save | `goipls` |
 | Icon-name completion (Material Symbols) | `goipls` |
@@ -26,7 +28,12 @@ here:
 | Folding and selection ranges | `goipls` |
 
 The language server is the same parser and schema the runtime uses, so a design
-that draws also type-checks. Diagnostics land on the property they blame, even
+that draws also type-checks. A bare name in a string property reads a setup or
+loop variable, so text needs quotes (`text: "Kaan"`); enum words and colour
+roles stay bare (`icon: home`, `color: theme.primary`). `parent.state.hover`
+reads another element's interaction state as a bool, and `focusable: true` puts
+any element in the Tab order, which is what a container needs so its children
+can follow `parent.state.focus`. Diagnostics land on the property they blame, even
 when it lives in an imported fragment. Completion knows the element you are
 inside, the values a property accepts, the colour roles and the `id`s the file
 declares; an unknown element offers the sibling fragments as an auto-import.
@@ -52,7 +59,7 @@ Or from a VSIX built in this checkout:
 ```sh
 npm install
 npm run package
-code --install-extension goi-0.2.0.vsix
+code --install-extension goi-0.2.1.vsix
 ```
 
 Then install the language server once and keep it on `PATH`:
