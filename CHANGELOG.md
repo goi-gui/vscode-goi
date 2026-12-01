@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Inline event handlers: `onClick: func() { … }` is highlighted as Go inside
+  the braces, and event completions now offer handler values and an inline
+  function with the event's payload.
 - The README follows the language's string rule: a string property needs
   quotes, and a bare name reads a setup or loop variable.
 - The README documents `parent.state.*` state reads and the `focusable`

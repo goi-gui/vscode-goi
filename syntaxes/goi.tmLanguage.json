@@ -27,6 +27,9 @@
       "include": "#setup"
     },
     {
+      "include": "#inline-function"
+    },
+    {
       "include": "#declarations"
     },
     {
@@ -622,6 +625,40 @@
     "nulls": {
       "match": "\\b(?:nil)\\b",
       "name": "constant.language.null.goi"
+    },
+    "inline-function": {
+      "begin": "(\\bfunc\\b)(\\s*)(\\()([^)]*)(\\))(?:\\s+([^\\s{]+))?(\\s*)(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.function.go"
+        },
+        "3": {
+          "name": "punctuation.section.group.begin.go"
+        },
+        "5": {
+          "name": "punctuation.section.group.end.go"
+        },
+        "7": {
+          "name": "punctuation.section.block.begin.go"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.go"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#setup-brace"
+        },
+        {
+          "include": "source.go"
+        },
+        {
+          "include": "#setup-go"
+        }
+      ]
     }
   }
 }

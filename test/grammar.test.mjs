@@ -70,6 +70,12 @@ const lines = [
 	'    background: app.dark ? #111111 : #eeeeee',
 	'    transition: width 500ms ease-out',
 	'}',
+	'',
+	'Button {',
+	'    onClick: func(value string) {',
+	'        store.Auth.OnOpen(value)',
+	'    }',
+	'}',
 ];
 
 let stack = null;
@@ -121,6 +127,13 @@ test('namespace references', () => {
 	expectScope(8, 'OnOpen', 'entity.name.function.goi');
 	expectScope(10, 'app', 'support.type.namespace.goi');
 	expectScope(10, 'dark', 'variable.other.property.goi');
+});
+
+test('inline functions', () => {
+	expectScope(39, 'func', 'storage.type.function.go');
+	expectScope(40, 'store', 'source.goi');
+	expectScope(40, 'OnOpen', 'support.function.go');
+	expectScope(39, 'func', 'storage.type.function.go');
 });
 
 test('events and shadows', () => {
