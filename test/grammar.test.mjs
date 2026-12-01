@@ -41,10 +41,10 @@ const lines = [
 	'    title: "Counter"',
 	'    width: 460',
 	'    color: theme.primary',
-	'    onClick: bridge.OnOpen(row.ID)',
+	'    onClick: store.Auth.OnOpen(row.ID)',
 	'    shadow: 2 2 5 #000000 inset',
 	'    if app.dark {',
-	'        for i, row := range bridge.rows {',
+	'        for i, row := range store.Auth.rows {',
 	'            Text { text: $children }',
 	'        }',
 	'    }',
@@ -55,11 +55,11 @@ const lines = [
 	'    Rows []ticket',
 	'}',
 	'',
-	'type ticket {',
+	'type ticket struct {',
 	'    Title string',
 	'}',
 	'',
-	'bridge {',
+	'store Auth {',
 	'    OnOpen func(id string)',
 	'}',
 	'',
@@ -116,7 +116,8 @@ test('elements and properties', () => {
 test('namespace references', () => {
 	expectScope(7, 'theme', 'support.type.namespace.goi');
 	expectScope(7, 'primary', 'constant.other.goi');
-	expectScope(8, 'bridge', 'support.type.namespace.goi');
+	expectScope(8, 'store', 'support.type.namespace.goi');
+	expectScope(8, 'Auth', 'entity.name.type.goi');
 	expectScope(8, 'OnOpen', 'entity.name.function.goi');
 	expectScope(10, 'app', 'support.type.namespace.goi');
 	expectScope(10, 'dark', 'variable.other.property.goi');
@@ -149,7 +150,9 @@ test('declaration blocks', () => {
 	expectScope(19, 'Rows', 'variable.other.property.goi');
 	expectScope(22, 'type', 'keyword.other.goi');
 	expectScope(22, 'ticket', 'entity.name.type.goi');
-	expectScope(26, 'bridge', 'keyword.other.goi');
+	expectScope(22, 'struct', 'keyword.other.goi');
+	expectScope(26, 'store', 'keyword.other.goi');
+	expectScope(26, 'Auth', 'entity.name.type.goi');
 	expectScope(27, 'OnOpen', 'variable.other.property.goi');
 	expectScope(27, 'func', 'keyword.other.goi');
 });

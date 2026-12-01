@@ -184,7 +184,7 @@
     "declarations": {
       "patterns": [
         {
-          "begin": "\\b(type|data)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(\\{)",
+          "begin": "\\b(type)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s+(struct)\\s*(\\{)",
           "beginCaptures": {
             "1": {
               "name": "keyword.other.goi"
@@ -193,6 +193,9 @@
               "name": "entity.name.type.goi"
             },
             "3": {
+              "name": "keyword.other.goi"
+            },
+            "4": {
               "name": "punctuation.section.block.begin.goi"
             }
           },
@@ -209,12 +212,15 @@
           ]
         },
         {
-          "begin": "\\b(props|bridge|data)\\s*(\\{)",
+          "begin": "\\b(props|store)(?:\\s+([A-Za-z_][A-Za-z0-9_]*))?\\s*(\\{)",
           "beginCaptures": {
             "1": {
               "name": "keyword.other.goi"
             },
             "2": {
+              "name": "entity.name.type.goi"
+            },
+            "3": {
               "name": "punctuation.section.block.begin.goi"
             }
           },
@@ -284,7 +290,7 @@
       }
     },
     "keywords": {
-      "match": "\\b(?:import|func|if|else|for|range|switch|case|default|continue|break|responsive|conditional|state|map|none|inset|crossfade|wipe|linear|ease-in-out|ease-in|ease-out|ease|line-through|overline|underline)\\b",
+      "match": "\\b(?:import|func|type|struct|props|setup|if|else|for|range|switch|case|default|continue|break|responsive|conditional|state|map|none|inset|crossfade|wipe|linear|ease-in-out|ease-in|ease-out|ease|line-through|overline|underline)\\b",
       "name": "keyword.other.goi"
     },
     "types": {
@@ -317,7 +323,7 @@
     "handler-calls": {
       "patterns": [
         {
-          "match": "\\b(bridge|data)(\\.)([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "match": "\\b(store)(\\.)([A-Za-z_][A-Za-z0-9_]*)(\\.)([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
           "captures": {
             "1": {
               "name": "support.type.namespace.goi"
@@ -326,6 +332,12 @@
               "name": "punctuation.accessor.goi"
             },
             "3": {
+              "name": "entity.name.type.goi"
+            },
+            "4": {
+              "name": "punctuation.accessor.goi"
+            },
+            "5": {
               "name": "entity.name.function.goi"
             }
           }
@@ -349,7 +361,27 @@
     "namespaces": {
       "patterns": [
         {
-          "match": "\\b(props|bridge|data|app|window|parent)(\\.)([A-Za-z_][A-Za-z0-9_]*)",
+          "match": "\\b(store)(\\.)([A-Za-z_][A-Za-z0-9_]*)(\\.)([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "support.type.namespace.goi"
+            },
+            "2": {
+              "name": "punctuation.accessor.goi"
+            },
+            "3": {
+              "name": "entity.name.type.goi"
+            },
+            "4": {
+              "name": "punctuation.accessor.goi"
+            },
+            "5": {
+              "name": "variable.other.property.goi"
+            }
+          }
+        },
+        {
+          "match": "\\b(props|store|app|window|parent)(\\.)([A-Za-z_][A-Za-z0-9_]*)",
           "captures": {
             "1": {
               "name": "support.type.namespace.goi"

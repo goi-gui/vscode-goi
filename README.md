@@ -21,7 +21,7 @@ here:
 | Import links that open the fragment | `goipls` document links |
 | Formatting, also on save | `goipls` |
 | Icon-name completion (Material Symbols) | `goipls` |
-| `app.` / `window.` / `bridge.` / `props.` completion | `goipls` |
+| `app.` / `window.` / `store.` / `props.` completion | `goipls` |
 | Fragment auto-import | `goipls` completion and quick fix |
 | Wrap the component at the caret in a new one | `goipls` code action |
 | Window chrome docs (`disableResize`, `fullscreen`, limits) | `goipls` hover |
