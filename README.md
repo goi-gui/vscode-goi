@@ -59,7 +59,7 @@ Or from a VSIX built in this checkout:
 ```sh
 npm install
 npm run package
-code --install-extension goi-0.2.1.vsix
+code --install-extension goi-0.41.2.vsix
 ```
 
 Then install the language server once and keep it on `PATH`:

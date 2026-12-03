@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.41.2
 
+- Follows goi v0.41.2. The language server completes and hovers the new `flip`
+  common property: the duration that opens the room around `in` and `out` and
+  slides a keyed row to a slot a fill moved it to.
+- `Skeleton` offers `variant: shimmer` (the default band) and `variant: pulse`.
 - Inline event handlers: `onClick: func() { … }` is highlighted as Go inside
   the braces, and event completions now offer handler values and an inline
   function with the event's payload.
