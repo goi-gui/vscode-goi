@@ -250,3 +250,48 @@ test('parent chains and nil', () => {
 		'chained parent is not a namespace',
 	);
 });
+
+test('current builtins, spring transitions and enter/exit effects', () => {
+	const source = [
+		'Text {',
+		'    text: tn("cart.items", count, formatNumber(count))',
+		'    text: formatPercent(0.5, 1)',
+		'    text: tg("friend.label", gender)',
+		'    transition: width 400ms spring',
+		'    in: fade {',
+		'        delay: 50ms',
+		'        easing: spring',
+		'    }',
+		'}',
+	];
+	let stack = null;
+	const tokenized = source.map((line) => {
+		const result = loaded.tokenizeLine(line, stack);
+		stack = result.ruleStack;
+		return result.tokens;
+	});
+	const scopeOf = (line, text) => {
+		const index = line - 1;
+		const column = source[index].indexOf(text);
+		assert.notEqual(column, -1, `line ${line} does not contain ${JSON.stringify(text)}`);
+		const token = tokenized[index].find((t) => t.startIndex <= column && column < t.endIndex);
+		assert.ok(token, `no token at ${line}:${column}`);
+		return token.scopes;
+	};
+	assert.ok(scopeOf(2, 'tn').includes('support.function.builtin.goi'));
+	assert.ok(scopeOf(2, 'formatNumber').includes('support.function.builtin.goi'));
+	assert.ok(scopeOf(3, 'formatPercent').includes('support.function.builtin.goi'));
+	assert.ok(scopeOf(4, 'tg').includes('support.function.builtin.goi'));
+	assert.ok(scopeOf(5, 'spring').includes('keyword.other.goi'));
+	assert.ok(scopeOf(6, 'in').includes('entity.other.attribute-name.goi'));
+	assert.ok(scopeOf(6, 'fade').includes('keyword.other.goi'));
+	assert.ok(scopeOf(7, 'delay').includes('entity.other.attribute-name.goi'));
+
+	const gradient = loaded.tokenizeLine(
+		'    background: linear-gradient(90deg, rgba(1, 2, 3, 1) 0%, #fff 100%)',
+		null,
+	).tokens;
+	const gradientIndex = '    background: '.length;
+	const gradientToken = gradient.find((t) => t.startIndex <= gradientIndex && gradientIndex < t.endIndex);
+	assert.ok(gradientToken?.scopes.includes('support.function.gradient.goi'), 'nested rgba gradient is not one gradient token');
+});

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.41.7
+
+- Follows goi v0.41.7 and the current `.goi` syntax: `in`/`out` enter/exit
+  effects (`fade`, `fly`, `scale`, `slide`, `blur`) are highlighted, and
+  `spring` is recognised in transitions and effect easings.
+- The i18n value builtins `tn`, `tg`, `formatNumber`, `formatPercent`,
+  `formatCurrency` and `formatDate` highlight as builtins alongside `formatf`
+  and `t`.
+
 ## 0.41.2
 
 - Follows goi v0.41.2. The language server completes and hovers the new `flip`

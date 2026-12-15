@@ -63,6 +63,9 @@
       "include": "#namespaces"
     },
     {
+      "include": "#effects"
+    },
+    {
       "include": "#properties"
     },
     {
@@ -160,7 +163,7 @@
       }
     },
     "gradients": {
-      "match": "\\b(linear-gradient|radial-gradient)(\\()([^()\"\\n]*)(\\))",
+      "match": "\\b(linear-gradient|radial-gradient)(\\()((?:[^()\"\\n]|\\([^()\"\\n]*\\))*)(\\))",
       "captures": {
         "1": {
           "name": "support.function.gradient.goi"
@@ -293,7 +296,7 @@
       }
     },
     "keywords": {
-      "match": "\\b(?:import|func|type|struct|props|setup|if|else|for|range|switch|case|default|continue|break|responsive|conditional|state|map|none|inset|crossfade|wipe|linear|ease-in-out|ease-in|ease-out|ease|line-through|overline|underline)\\b",
+      "match": "\\b(?:import|func|type|struct|props|setup|if|else|for|range|switch|case|default|continue|break|responsive|conditional|state|map|none|inset|crossfade|wipe|linear|ease-in-out|ease-in|ease-out|ease|spring|line-through|overline|underline)\\b",
       "name": "keyword.other.goi"
     },
     "types": {
@@ -309,7 +312,7 @@
       "name": "entity.name.type.goi"
     },
     "builtins": {
-      "match": "\\b(formatf|t|len|cap|min|max)\\b(?=\\s*\\()",
+      "match": "\\b(formatf|t|tn|tg|formatNumber|formatPercent|formatCurrency|formatDate|len|cap|min|max)\\b(?=\\s*\\()",
       "name": "support.function.builtin.goi"
     },
     "slots": {
@@ -659,6 +662,20 @@
           "include": "#setup-go"
         }
       ]
+    },
+    "effects": {
+      "match": "(?:^\\s*|(?<=[{;,}])\\s*)(in|out)(\\s*:)(?!:)(\\s*)(fade|fly|scale|slide|blur|none)\\b",
+      "captures": {
+        "1": {
+          "name": "entity.other.attribute-name.goi"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.goi"
+        },
+        "4": {
+          "name": "keyword.other.goi"
+        }
+      }
     }
   }
 }
