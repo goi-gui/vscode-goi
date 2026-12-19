@@ -295,3 +295,33 @@ test('current builtins, spring transitions and enter/exit effects', () => {
 	const gradientToken = gradient.find((t) => t.startIndex <= gradientIndex && gradientIndex < t.endIndex);
 	assert.ok(gradientToken?.scopes.includes('support.function.gradient.goi'), 'nested rgba gradient is not one gradient token');
 });
+
+test('router handle and actions', () => {
+	const source = [
+		'Button {',
+		'    onClick: router.back',
+		'}',
+		'Button {',
+		'    text: router.push("/users")',
+		'}',
+	];
+	let stack = null;
+	const tokenized = source.map((line) => {
+		const result = loaded.tokenizeLine(line, stack);
+		stack = result.ruleStack;
+		return result.tokens;
+	});
+	const scopeOf = (line, text) => {
+		const index = line - 1;
+		const column = source[index].indexOf(text);
+		assert.notEqual(column, -1, `line ${line} does not contain ${JSON.stringify(text)}`);
+		const token = tokenized[index].find((t) => t.startIndex <= column && column < t.endIndex);
+		assert.ok(token, `no token at ${line}:${column} for ${JSON.stringify(text)}`);
+		return token.scopes;
+	};
+	for (const line of [2, 5]) {
+		assert.ok(scopeOf(line, 'router').includes('support.type.namespace.goi'));
+	}
+	assert.ok(scopeOf(2, 'back').includes('entity.name.function.goi'));
+	assert.ok(scopeOf(5, 'push').includes('entity.name.function.goi'));
+});

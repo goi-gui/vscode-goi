@@ -329,6 +329,20 @@
     "handler-calls": {
       "patterns": [
         {
+          "match": "\\b(router)(\\.)([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "support.type.namespace.goi"
+            },
+            "2": {
+              "name": "punctuation.accessor.goi"
+            },
+            "3": {
+              "name": "entity.name.function.goi"
+            }
+          }
+        },
+        {
           "match": "\\b(store)(\\.)([A-Za-z_][A-Za-z0-9_]*)(\\.)([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
           "captures": {
             "1": {
@@ -366,6 +380,20 @@
     },
     "namespaces": {
       "patterns": [
+        {
+          "match": "\\b(router)(\\.)([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "support.type.namespace.goi"
+            },
+            "2": {
+              "name": "punctuation.accessor.goi"
+            },
+            "3": {
+              "name": "entity.name.function.goi"
+            }
+          }
+        },
         {
           "match": "\\b(store)(\\.)([A-Za-z_][A-Za-z0-9_]*)(\\.)([A-Za-z_][A-Za-z0-9_]*)",
           "captures": {

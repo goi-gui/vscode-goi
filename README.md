@@ -9,39 +9,43 @@ here:
 
 | Feature | Source |
 |---|---|
-| Highlighting, strings, colours, gradients | `syntaxes/goi.tmLanguage.json` |
+| Highlighting, strings, colours, gradients, Go `setup` and inline handler bodies | `syntaxes/goi.tmLanguage.json` |
 | Bracket matching and auto-closing | `language-configuration.json` |
 | Indent after `{` | `language-configuration.json` |
-| Outline (Window › Column › Card › …) | `goipls` document symbols |
+| Outline (`Window › Column › Card › …`) | `goipls` document symbols |
 | `.goi` language, `//` and `/* */` comments | `language-configuration.json` |
 | Diagnostics, completion, hover, go-to-definition, find references, rename, document highlight | `goipls` |
+| Setup names, store access and Go completion/type errors inside `setup` and inline handlers, with navigation from design uses | `goipls` |
 | `parent` hover and definition, `nil` and parent-chain highlighting | `goipls` + `syntaxes/goi.tmLanguage.json` |
 | Element state reads (`parent.state.hover`, `id.state.focus`) | `goipls` + `syntaxes/goi.tmLanguage.json` |
 | `focusable` on any element, group focus with `parent.state.focus` | `goipls` |
 | Import links that open the fragment | `goipls` document links |
 | Formatting, also on save | `goipls` |
 | Icon-name completion (Material Symbols) | `goipls` |
-| `app.` / `window.` / `store.` / `props.` completion | `goipls` |
-| Fragment auto-import | `goipls` completion and quick fix |
+| `app.` / `window.` / `router.` / `store.` / `props.` completion | `goipls` |
+| Router action completion and hover (`router.push`, `router.replaceAll`, `router.back`, …) | `goipls` + `syntaxes/goi.tmLanguage.json` |
+| Fragment auto-import and path completion (`goi://` and relative) | `goipls` completion and quick fix |
 | Wrap the component at the caret in a new one | `goipls` code action |
-| Window chrome docs (`disableResize`, `fullscreen`, limits) | `goipls` hover |
+| Window chrome docs (`barIcons`, `disableResize`, `fullscreen`, limits) | `goipls` hover |
 | Folding and selection ranges | `goipls` |
 
 The language server is the same parser and schema the runtime uses, so a design
-that draws also type-checks. A bare name in a string property reads a setup or
-loop variable, so text needs quotes (`text: "Kaan"`); enum words and colour
-roles stay bare (`icon: home`, `color: theme.primary`). `parent.state.hover`
-reads another element's interaction state as a bool, and `focusable: true` puts
-any element in the Tab order, which is what a container needs so its children
-can follow `parent.state.focus`. Diagnostics land on the property they blame, even
-when it lives in an imported fragment. Completion knows the element you are
-inside, the values a property accepts, the colour roles and the `id`s the file
-declares; an unknown element offers the sibling fragments as an auto-import.
-Hover explains declarations, window properties, `parent` steps and fragments;
-`F12` jumps to an import, an id, a setup function, a `parent` element or a
-property that element wrote. Find references, rename and highlight work on an
-id, and an import path is a document link. The outline follows the element
-tree.
+that draws also type-checks. It follows the current `.goi` schema: Router and
+Route, DrawerWrapper slots, the newer input/container/chart/media elements and
+their properties. A bare name in a string property reads a setup or loop
+variable, so text needs quotes (`text: "Kaan"`); enum words and colour roles stay
+bare (`icon: home`, `color: theme.primary`). `parent.state.hover` reads another
+element's interaction state as a bool, and `focusable: true` puts any element in
+the Tab order, which is what a container needs so its children can follow
+`parent.state.focus`. Diagnostics land on the property they blame, even when it
+lives in an imported fragment. Completion knows the element you are inside, the
+values a property accepts, the colour roles and the `id`s the file declares; an
+unknown element offers the sibling fragments as an auto-import. Hover explains
+declarations, window properties, `parent` steps, router actions (`router` works
+in setup and inline handlers too) and fragments; `F12` jumps to an import, an
+id, a setup function, a `parent` element or a property that element wrote. Find
+references, rename and highlight work on an id, and an import path is a document
+link. The outline follows the element tree.
 
 See the [Zed extension README](https://github.com/goi-gui/zed-goi#readme) for
 the full description of what `goipls` answers.
@@ -59,7 +63,7 @@ Or from a VSIX built in this checkout:
 ```sh
 npm install
 npm run package
-code --install-extension goi-0.41.7.vsix
+code --install-extension goi-0.43.1.vsix
 ```
 
 Then install the language server once and keep it on `PATH`:

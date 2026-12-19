@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.43.1
+
+- Follows goi v0.43.1 and the current `.goi` schema. `router` completes and
+  hovers the Router actions (`push`, `replace`, `replaceAll`, `reset`, `openURL`,
+  `back`, `forward`) in design values, setup blocks and inline handlers, and
+  `router.push` / `router.back` highlight as namespace and action.
+- The language server covers the components and properties added since 0.41.7:
+  `Router`/`Route`, `DrawerWrapper` with its `$leading`/`$trailing` slots, the
+  newer input, container, navigation, media, map and chart elements, new common
+  accessibility properties, `keyboardType`, `autofill`, `barIcons`, `keepAlive`,
+  editable/scrollable `Code` options, and the `app` inset and text-scale globals.
+
 ## 0.41.7
 
 - Follows goi v0.41.7 and the current `.goi` syntax: `in`/`out` enter/exit
