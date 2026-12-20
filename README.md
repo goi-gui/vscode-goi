@@ -22,6 +22,7 @@ here:
 | Import links that open the fragment | `goipls` document links |
 | Formatting, also on save | `goipls` |
 | Icon-name completion (Material Symbols) | `goipls` |
+| Palette commands declared as `Command` children (`run` highlighted as an event) | `goipls` + `syntaxes/goi.tmLanguage.json` |
 | `app.` / `window.` / `router.` / `store.` / `props.` completion | `goipls` |
 | Router action completion and hover (`router.push`, `router.replaceAll`, `router.back`, …) | `goipls` + `syntaxes/goi.tmLanguage.json` |
 | Fragment auto-import and path completion (`goi://` and relative) | `goipls` completion and quick fix |
@@ -31,8 +32,8 @@ here:
 
 The language server is the same parser and schema the runtime uses, so a design
 that draws also type-checks. It follows the current `.goi` schema: Router and
-Route, DrawerWrapper slots, the newer input/container/chart/media elements and
-their properties. A bare name in a string property reads a setup or loop
+Route, DrawerWrapper slots, CommandPalette `Command` children with their `run`
+handler, the newer input/container/chart/media elements and their properties. A bare name in a string property reads a setup or loop
 variable, so text needs quotes (`text: "Kaan"`); enum words and colour roles stay
 bare (`icon: home`, `color: theme.primary`). `parent.state.hover` reads another
 element's interaction state as a bool, and `focusable: true` puts any element in
@@ -63,7 +64,7 @@ Or from a VSIX built in this checkout:
 ```sh
 npm install
 npm run package
-code --install-extension goi-0.43.1.vsix
+code --install-extension goi-0.44.0.vsix
 ```
 
 Then install the language server once and keep it on `PATH`:

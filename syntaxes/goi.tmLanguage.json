@@ -461,7 +461,7 @@
     "properties": {
       "patterns": [
         {
-          "match": "^\\s*(on[A-Z][A-Za-z0-9_]*)\\s*(?=:(?!:))",
+          "match": "^\\s*(on[A-Z][A-Za-z0-9_]*|run)\\s*(?=:(?!:))",
           "captures": {
             "1": {
               "name": "entity.name.function.goi"
@@ -469,7 +469,7 @@
           }
         },
         {
-          "match": "(?<=[{;,])\\s*(on[A-Z][A-Za-z0-9_]*)\\s*(?=:(?!:))",
+          "match": "(?<=[{;,])\\s*(on[A-Z][A-Za-z0-9_]*|run)\\s*(?=:(?!:))",
           "captures": {
             "1": {
               "name": "entity.name.function.goi"

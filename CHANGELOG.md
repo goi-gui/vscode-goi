@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.44.0
+
+- Follows goi v0.44.0. `CommandPalette` commands can be declared in the design
+  as `Command` children with `label`, `detail`, `icon`, `shortcut`, `keywords`
+  and the `run` event; `run` highlights as an event handler and `Command` as an
+  element.
+- The grammar handles variadic inline functions (`func(xs ...string) { … }`)
+  and indexed values (`items[0]`, `map[key]`).
+- The language server follows goi v0.43.2–v0.44.0: completion and hover for
+  `Command` inside `CommandPalette`, `referer` on `Video` and `Audio`, and the
+  v0.43.3 editor fixes. Go code follows the renamed `ui.M3LightTheme()` and
+  `ui.M3DarkTheme()` constructors and the new `ui.OSLightTheme()` /
+  `ui.OSDarkTheme()` desktop-accent schemes.
+- The grammar covers the same `.goi` additions, with `run` highlighted as an
+  event handler.
+
 ## 0.43.1
 
 - Follows goi v0.43.1 and the current `.goi` schema. `router` completes and

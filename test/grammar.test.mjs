@@ -296,6 +296,42 @@ test('current builtins, spring transitions and enter/exit effects', () => {
 	assert.ok(gradientToken?.scopes.includes('support.function.gradient.goi'), 'nested rgba gradient is not one gradient token');
 });
 
+test('palette commands and run events', () => {
+	const source = [
+		'CommandPalette {',
+		'    Command {',
+		'        label: "Open settings"',
+		'        run: store.App.openSettings',
+		'    }',
+		'    Command {',
+		'        label: "Pick theme"',
+		'        run: func(xs ...string) { store.App.pickTheme("dark") }',
+		'    }',
+		'}',
+		'Text { text: items[0]-1 }',
+	];
+	let stack = null;
+	const tokenized = source.map((line) => {
+		const result = loaded.tokenizeLine(line, stack);
+		stack = result.ruleStack;
+		return result.tokens;
+	});
+	const scopeOf = (line, text) => {
+		const index = line - 1;
+		const column = source[index].indexOf(text);
+		assert.notEqual(column, -1, `line ${line} does not contain ${JSON.stringify(text)}`);
+		const token = tokenized[index].find((t) => t.startIndex <= column && column < t.endIndex);
+		assert.ok(token, `no token at ${line}:${column} for ${JSON.stringify(text)}`);
+		return token.scopes;
+	};
+	assert.ok(scopeOf(1, 'CommandPalette').includes('entity.name.type.goi'));
+	assert.ok(scopeOf(2, 'Command').includes('entity.name.type.goi'));
+	assert.ok(scopeOf(4, 'run').includes('entity.name.function.goi'));
+	assert.ok(scopeOf(8, 'run').includes('entity.name.function.goi'));
+	assert.ok(scopeOf(8, 'func').includes('storage.type.function.go'));
+	assert.ok(scopeOf(11, '0').includes('constant.numeric.goi'));
+});
+
 test('router handle and actions', () => {
 	const source = [
 		'Button {',
