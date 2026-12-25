@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.45.0
+
+- Follows goi v0.45.0. `Kbd` with its `keys` shortcut highlights as an element
+  and property, and `router.param("name")` / `router.query("name")` highlight
+  as router reads.
+- The language server follows goi v0.45.0: completion and hover for `Kbd`,
+  fuzzy `Select` search, `router.param`/`router.query`, and the removed
+  `Map.reverseTileColors` property is no longer offered.
+- `router.back` keeps forward history for `router.forward`, and `goi install` /
+  `goi uninstall` are available in the CLI.
+
 ## 0.44.0
 
 - Follows goi v0.44.0. `CommandPalette` commands can be declared in the design

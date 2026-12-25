@@ -340,6 +340,15 @@ test('router handle and actions', () => {
 		'Button {',
 		'    text: router.push("/users")',
 		'}',
+		'Button {',
+		'    text: router.param("id")',
+		'}',
+		'Button {',
+		'    text: router.query("tab")',
+		'}',
+		'Kbd {',
+		'    keys: "CTRL+S"',
+		'}',
 	];
 	let stack = null;
 	const tokenized = source.map((line) => {
@@ -355,9 +364,13 @@ test('router handle and actions', () => {
 		assert.ok(token, `no token at ${line}:${column} for ${JSON.stringify(text)}`);
 		return token.scopes;
 	};
-	for (const line of [2, 5]) {
+	for (const line of [2, 5, 8, 11]) {
 		assert.ok(scopeOf(line, 'router').includes('support.type.namespace.goi'));
 	}
 	assert.ok(scopeOf(2, 'back').includes('entity.name.function.goi'));
 	assert.ok(scopeOf(5, 'push').includes('entity.name.function.goi'));
+	assert.ok(scopeOf(8, 'param').includes('entity.name.function.goi'));
+	assert.ok(scopeOf(11, 'query').includes('entity.name.function.goi'));
+	assert.ok(scopeOf(13, 'Kbd').includes('entity.name.type.goi'));
+	assert.ok(scopeOf(14, 'keys').includes('entity.other.attribute-name.goi'));
 });
